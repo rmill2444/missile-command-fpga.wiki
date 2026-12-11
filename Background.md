@@ -11,34 +11,38 @@
 <p dir="ltr" style="">For <strong>640x480 @ 60 Hz</strong> the standard timing is:</p>
 
 <div dir="ltr" style="">
-<p>| Visible | Front porch | Sync pulse | Back porch | Total</p>
-<p>Horizontal (pixels) | 640 | 16 | 96 | 48 | 800</p>
-<p>Vertical (lines) | 480 | 10 | 2 | 33 | 525</p>
+  | Visible | Front porch | Sync pulse | Back porch | Total
+-- | -- | -- | -- | -- | --
+Horizontal (pixels) | 640 | 16 | 96 | 48 | 800
+Vertical (lines) | 480 | 10 | 2 | 33 | 525
 
 </div>
 
 <p dir="ltr" style="">The pixel clock is 25.175 MHz in the standard; we use <strong>25 MHz</strong>, which the monitors we tried accepted. We get it by dividing the board's 50 MHz clock by two. Two counters, <code dir="ltr">px</code> (0 to 799) and <code dir="ltr">py</code> (0 to 524), track the beam position. The design only needs to answer one question for each <code dir="ltr">(px, py)</code>: <em>what color is this pixel?</em></p>
 
-2. The PS/2 keyboard protocol
+<h2 dir="ltr" style="">2. The PS/2 keyboard protocol</h2>
 
-A PS/2 keyboard sends each key event as a serial frame on two wires (clock and data):
+<p dir="ltr" style="">A PS/2 keyboard sends each key event as a serial frame on two wires (clock and data):</p>
 
-start bit (0) , 8 data bits (LSB first) , odd parity bit , stop bit (1)
+<p dir="ltr" style=""><code dir="ltr">start bit (0)</code> , <code dir="ltr">8 data bits (LSB first)</code> , <code dir="ltr">odd parity bit</code> , <code dir="ltr">stop bit (1)</code></p>
 
-The keyboard generates the clock (about 10 to 16 kHz). Data is valid on the falling edge of that clock. Key events use scan codes:
+<p dir="ltr" style="">The keyboard generates the clock (about 10 to 16 kHz). Data is valid on the <strong>falling edge</strong> of that clock. Key events use scan codes:</p>
 
-Pressing a key sends its make code (for example 0x29 for Space).
-Releasing a key sends 0xF0 followed by the same code (the break sequence).
-"Extended" keys such as the arrow keys are prefixed with 0xE0.
+<ul dir="ltr" style="">
+<li>Pressing a key sends its <strong>make code</strong> (for example <code dir="ltr">0x29</code> for Space).</li>
+<li>Releasing a key sends <code dir="ltr">0xF0</code> followed by the same code (the <strong>break</strong> sequence).</li>
+<li>"Extended" keys such as the arrow keys are prefixed with <code dir="ltr">0xE0</code>.</li>
+</ul>
 
-So the hardware has to track whether it just saw E0 (extended) or F0 (key released) and then decide if the next code means "key down" or "key up".
+<p dir="ltr" style="">So the hardware has to track whether it just saw <code dir="ltr">E0</code> (extended) or <code dir="ltr">F0</code> (key released) and then decide if the next code means "key down" or "key up".</p>
 
-3. Pseudo-random numbers with an LFSR
+<h2 dir="ltr" style="">3. Pseudo-random numbers with an LFSR</h2>
 
-A linear feedback shift register is a shift register whose new input bit is the XOR of a few chosen bits. A 16-bit LFSR with the right taps cycles through 65,535 values in an order that looks random. It costs only a register and a few XOR gates, which is why it is the standard way to get randomness in hardware. We use it to decide when and where enemy missiles spawn.
+<p dir="ltr" style="">A <em>linear feedback shift register</em> is a shift register whose new input bit is the XOR of a few chosen bits. A 16-bit LFSR with the right taps cycles through 65,535 values in an order that looks random. It costs only a register and a few XOR gates, which is why it is the standard way to get randomness in hardware. We use it to decide when and where enemy missiles spawn.</p>
 
-Further reading
-TODO: add links you actually used, for example the DE2-115 User Manual (Terasic), a VGA timing reference such as tinyvga.com, a PS/2 protocol reference such as the Computer Engineering Mini-Reference (the standard PS/2 keyboard document), and the Wikipedia article on LFSRs.
-<!--EndFragment-->
+<h2 dir="ltr" style="">Further reading</h2>
+
+<ul dir="ltr" style="">
+<li>TODO: add links you actually used, for example the DE2-115 User Manual (Terasic), a VGA timing reference such as tinyvga.com, a PS/2 protocol reference such as the Computer Engineering Mini-Reference (the standard PS/2 keyboard document), and the Wikipedia article on LFSRs.</li></ul><!--EndFragment-->
 </body>
 </html>
