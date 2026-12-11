@@ -20,7 +20,7 @@ You steer a crosshair with the keyboard and detonate explosions to destroy falli
 | [[Design]] | How it works, module by module (start here if you want to extend it) |
 | [[Results]] | Measured behavior, timing numbers and resource usage |
 | [[Conclusion]] | Summary and lessons learned |
-| [[Demo and Media]] | Photos and the YouTube demo |
+| [[Demo Video]] | Photos and the YouTube demo |
 | [[Citations]] | Sources and credits |
 
 ## Controls
