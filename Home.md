@@ -5,9 +5,6 @@
 **Board:** DE1-SoC with Cyclone 5
 **Language / tools:** Verilog, Quartus Prime
 
-![Gameplay](Gameplay.jpeg)
-
-
 This project is a hardware implementation of a *Missile Command*-style arcade game. Everything, including the video output, keyboard input, game rules, collision detection and on-screen text, is built from digital logic running on an FPGA. There is **no processor and no software**.
 
 You steer a crosshair with the keyboard and detonate explosions to destroy falling enemy missiles before they destroy your three cities. The game gets faster as your score increases. When all three cities are gone, the game ends.
