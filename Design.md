@@ -149,7 +149,6 @@ The board pin assignments are in the Quartus settings file (`.qsf`) in this repo
 - Add player missiles that fly to the crosshair, instead of an instant explosion.
 - Draw smoke trails behind enemies.
 - Add levels or waves, and a high-score display.
-- Add sound with the DE2-115 audio codec.
 - Add an NES or USB controller.
 
 ---
