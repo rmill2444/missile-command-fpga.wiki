@@ -1,18 +1,7 @@
 # Citations and Credits
 
-TODO: fill this in honestly. For each borrowed element, link to the source. To link to specific lines of code, open the file on GitHub, click the first line number, shift-click the last, press `y`, and paste that URL here.
-
-| Element | Source | Link | Notes |
-|---|---|---|---|
-| Terasic DE2-115 pin assignments | Terasic DE2-115 system CD / user manual | TODO | Pin names used in `.qsf` |
-| VGA 640x480 timing values | Standard VGA timing | TODO | |
-| PS/2 protocol | TODO | TODO | |
-| Class lab code started from | TODO | TODO | |
-| Code from classmates | TODO | TODO | |
-| Code from online | TODO | TODO | |
+## AI assistance
+I used Claude as an AI assistant throughout the process. I had it create a version of the game entirely on its own to help brainstorm different ways to structure the program. While I tried multiple implementations, I ended up taking the basic game structure of the AI as well as a few features such as the explosion logic and design. I also used AI to help me learn things we didn't cover in class such as the VGA board and the external keyboard. It was also a great help in debugging the game. Anytime I used AI I made sure to thoroughly review, test, and understand how the code worked.
 
 ## Original work
-TODO: describe what you and your partner wrote yourselves (for example: game rules, enemy module, collision logic, drawing logic, title and game over screens).
-
-## AI assistance
-TODO: check your course's policy and state plainly how you used AI tools. Only include what is true for you. For example: "We used Claude (Anthropic) as an assistant while developing this project: it helped with debugging and with writing the title screen and the `text_line` font renderer. We reviewed, tested and understand all of the code."
+AI was an incredible tool and a great help in the design and building process, however I did my best to make sure that it was a tool and not the primary driver. I designed how my version of the game would function, the rules and conditions for each state of the game. I made the background design on the VGA as well as the text and score that is also displayed on the screen. I also worked on the collision and 
