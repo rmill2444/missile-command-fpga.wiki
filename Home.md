@@ -17,7 +17,7 @@ You steer a crosshair with the keyboard and detonate explosions to destroy falli
 |---|---|
 | [[Problem Description]] | What we set out to build and why |
 | [[Background]] | VGA, PS/2 and LFSR background, with links |
-| [[Design]] | How it works, module by module (start here if you want to extend it) |
+| [[Design]] | How it works, module by module |
 | [[Results]] | Measured behavior, timing numbers and resource usage |
 | [[Conclusion]] | Summary and lessons learned |
 | [[Demo Video]] | YouTube demo video |
