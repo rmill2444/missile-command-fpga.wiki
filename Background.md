@@ -38,5 +38,3 @@
 <h2 dir="ltr" style="">3. Pseudo-random numbers with an LFSR</h2>
 
 <p dir="ltr" style="">A <em>linear feedback shift register</em> is a shift register whose new input bit is the XOR of a few chosen bits. A 16-bit LFSR with the right taps cycles through 65,535 values in an order that looks random. It costs only a register and a few XOR gates, which is why it is the standard way to get randomness in hardware. We use it to decide when and where enemy missiles spawn.</p>
-
-<h2 dir="ltr" style="">Further reading</h2>
