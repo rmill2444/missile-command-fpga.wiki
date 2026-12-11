@@ -29,7 +29,7 @@
 <h2 dir="ltr" style="">Hardware requirements</h2>
 
 <div dir="ltr" style="">
-<li>Item | Used for</li>
+<p>Item | Used for</p>
 <li>DE2-115 board | FPGA, VGA DAC, PS/2 ports</li>
 <li>VGA monitor + cable | Video output (640x480 at 60 Hz)</li>
 <li>PS/2 keyboard (or USB keyboard that supports PS/2 through an adapter) | Input</li>
