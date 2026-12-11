@@ -1,11 +1,12 @@
 # Missile Command on the DE2-115 FPGA
 
-**Authors:** Reid Miller
-**Course:** Digital System Design, Miami University
+**Author:** Reid Miller
+**Course:** ECE 287 - Digital System Design
 **Board:** DE1-SoC with Cyclone 5
 **Language / tools:** Verilog, Quartus Prime
 
-![Demo video](https://youtu.be/3MgLamJXpRo)
+![Gameplay screenshot](https://youtu.be/3MgLamJXpRo)
+
 
 This project is a hardware implementation of a *Missile Command*-style arcade game. Everything, including the video output, keyboard input, game rules, collision detection and on-screen text, is built from digital logic running on an FPGA. There is **no processor and no software**.
 
