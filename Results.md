@@ -24,25 +24,22 @@ These come directly from the design constants:
 | Maximum score | 999 |
 
 ## FPGA resource usage
-Flow Status	Successful - Thu Dec 10 22:15:52 2026
-Quartus Prime Version	23.1std.1 Build 993 05/14/2024 SC Lite Edition
-Revision Name	Missile_Command
-Top-level Entity Name	Missile_Command
-Family	Cyclone V
-Device	5CSEMA5F31C6
-Timing Models	Final
-Logic utilization (in ALMs)	1,307 / 32,070 ( 4 % )
-Total registers	426
-Total pins	86 / 457 ( 19 % )
-Total virtual pins	0
-Total block memory bits	0 / 4,065,280 ( 0 % )
-Total DSP Blocks	10 / 87 ( 11 % )
-Total HSSI RX PCSs	0
-Total HSSI PMA RX Deserializers	0
-Total HSSI TX PCSs	0
-Total HSSI PMA TX Serializers	0
-Total PLLs	0 / 6 ( 0 % )
-Total DLLs	0 / 4 ( 0 % )
+|---|---|
+|Family|Cyclone V|
+|Device	| 5CSEMA5F31C6|
+|Timing Models	| Final|
+|Logic utilization (in ALMs) |	1,307 / 32,070 ( 4 % )|
+|Total registers | 426|
+|Total pins | 86 / 457 ( 19 % )|
+|Total virtual pins	| 0|
+|Total block memory bits	| 0 / 4,065,280 ( 0 % )|
+|Total DSP Blocks	| 10 / 87 ( 11 % )|
+|Total HSSI RX PCSs	0|
+|Total HSSI PMA RX Deserializers	| 0|
+|Total HSSI TX PCSs	| 0|
+|Total HSSI PMA TX Serializers	| 0|
+|Total PLLs	| 0 / 6 ( 0 % )|
+|Total DLLs	| 0 / 4 ( 0 % )|
 
 | Resource | Used | Available (EP4CE115) |
 |---|---|---|
