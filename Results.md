@@ -42,12 +42,6 @@ These come directly from the design constants:
 | Total PLLs | 0 / 6 ( 0 % ) |
 | Total DLLs | 0 / 4 ( 0 % ) |
 
-| Resource | Used | Available (EP4CE115) |
-|---|---|---|
-| Logic elements | TODO | 114,480 |
-| Registers | TODO | |
-| Embedded multipliers (9-bit) | TODO | 532 |
-| Pins | TODO | |
 
 The multipliers come from the `in_circle` modules, which square distances. There is one for the explosion drawing and one per enemy.
 
