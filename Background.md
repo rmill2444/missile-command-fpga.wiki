@@ -11,8 +11,8 @@
 <p dir="ltr" style="">For <strong>640x480 @ 60 Hz</strong> the standard timing is:</p>
 
 <div dir="ltr" style="">
-  | Visible | Front porch | Sync pulse | Back porch | Total
--- | -- | -- | -- | -- | --
+<p>/tVisible | Front porch | Sync pulse | Back porch | Total
+
 Horizontal (pixels) | 640 | 16 | 96 | 48 | 800
 Vertical (lines) | 480 | 10 | 2 | 33 | 525
 
