@@ -154,23 +154,47 @@ text_line | Draws a string of big letters from a built-in 5x7 font. Used for the
 
 </div>
 
-<p dir="ltr" style="">The multipliers come from the <code dir="ltr">in_circle</code> modules, which square distances. There is one for the explosion drawing and one per enemy.</p>
+<p dir="ltr" style="">Two keyboard receivers are instantiated (one per PS/2 port on the board) and their outputs are ORed together.</p>
 
-<h2 dir="ltr" style="">Problems we hit and how we solved them</h2>
+<h2 dir="ltr" style="">9. How the picture is drawn</h2>
 
-<p dir="ltr" style=""><strong>TODO:</strong> write 3 to 5 real problems from your own development. For example: PS/2 key codes not decoded, flicker or unstable picture, a keyboard that works in a PS/2 port but not through a USB adapter, enemies never being hit. State what the symptom was, how you found the cause, and what fixed it. Graders value this section.</p>
+<p dir="ltr" style="">The color of each pixel is chosen in a single combinational block. Later assignments override earlier ones, so the <strong>order is the layering</strong>:</p>
 
-<hr style="">
-<h2 dir="ltr" style="">WIKI PAGE: Conclusion</h2>
+<ol dir="ltr" style="">
+<li>Sky (dark blue, or dark red after game over)</li>
+<li>Ground</li>
+<li>Cities and windows (or rubble)</li>
+<li>Enemy missiles (red squares)</li>
+<li>Explosion circle (flickers orange/yellow)</li>
+<li>Score digits</li>
+<li>Crosshair (white)</li>
+<li>Title text and "PRESS SPACE" (while on the title screen)</li>
+<li>"GAME OVER" and "PRESS R" (when game over)</li>
+</ol>
 
-<h1 dir="ltr" style="">Conclusion</h1>
+<p dir="ltr" style="">The result is registered along with <code dir="ltr">HS</code>, <code dir="ltr">VS</code> and <code dir="ltr">BLANK_N</code> on the pixel clock to keep the outputs clean.</p>
 
-<p dir="ltr" style="">We built a complete, playable <em>Missile Command</em>-style game using only digital logic on a DE2-115. The design combines several of the course's main topics: finite-state machines (game flow, explosion, enemy behavior, PS/2 receiver), arithmetic (circle collision with squared distances, scoring), and peripherals (VGA video and PS/2 keyboards).</p>
+<h3 dir="ltr" style="">Big text (<code dir="ltr">text_line</code>)</h3>
 
-<p dir="ltr" style="">The main idea we took away is that a hardware video game is a <em>per-pixel</em> design: instead of drawing into memory, every object is a small combinational test on the beam position, and the layering order of those tests forms the picture. Keeping all state changes on a single 60 Hz tick made the game easy to reason about and debug.</p>
+<p dir="ltr" style=""><code dir="ltr">text_line</code> is parameterized by the string, its length <code dir="ltr">N</code> and its scale <code dir="ltr">S</code>. For the current pixel it works out which character cell the pixel is in, which of that letter's 5 columns and 7 rows it falls on, and looks up the bit in the font. Example:</p>
 
-<p dir="ltr" style=""><strong>What we'd do next:</strong> multiple simultaneous explosions, player missiles that travel to the target, sound effects, and levels.</p>
+<div role="group" aria-label="verilog code" tabindex="0" dir="ltr" style=""><div><div></div></div><div>verilog</div><div><pre><code class="language-verilog" style="white-space: pre;"><span><span><span>text_line #(.<span>N</span>(<span>9</span>), .<span>S</span>(<span>8</span>), .<span>STR</span>(<span>"GAME OVER"</span>)) t_over (
+</span><span>    .<span>px</span>(px), .<span>py</span>(py), .<span>ox</span>(<span>10'd104</span>), .<span>oy</span>(<span>10'd200</span>), .<span>on</span>(over_on));</span></span></span></code></pre></div></div>
 
-<p dir="ltr" style=""><strong>TODO:</strong> add 2 or 3 sentences about what <em>you</em> personally learned and what you'd do differently.</p><!--EndFragment-->
+<p dir="ltr" style="">To add a letter, add a <code dir="ltr">case</code> entry in the <code dir="ltr">font</code> function with seven 5-bit rows.</p>
+
+<h2 dir="ltr" style="">10. Pin assignments</h2>
+
+<p dir="ltr" style="">The board pin assignments are in the Quartus settings file (<code dir="ltr">.qsf</code>) in this repository. The top-level ports are <code dir="ltr">CLOCK_50</code>, <code dir="ltr">PS2_CLK</code>, <code dir="ltr">PS2_DAT</code>, <code dir="ltr">PS2_CLK2</code>, <code dir="ltr">PS2_DAT2</code>, <code dir="ltr">VGA_R/G/B[7:0]</code>, <code dir="ltr">VGA_CLK</code>, <code dir="ltr">VGA_HS</code>, <code dir="ltr">VGA_VS</code>, <code dir="ltr">VGA_BLANK_N</code>, <code dir="ltr">VGA_SYNC_N</code>, <code dir="ltr">LEDR[9:0]</code> and <code dir="ltr">HEX0</code> to <code dir="ltr">HEX5</code>. The top-level entity must be named <code dir="ltr">Missile_Command</code>.</p>
+
+<h2 dir="ltr" style="">11. Ideas for extending the project</h2>
+
+<ul dir="ltr" style="">
+<li>Allow several explosions at once, using an array of explosion registers.</li>
+<li>Add player missiles that fly to the crosshair, instead of an instant explosion.</li>
+<li>Draw smoke trails behind enemies.</li>
+<li>Add levels or waves, and a high-score display.</li>
+<li>Add sound with the DE2-115 audio codec.</li>
+<li>Add an NES or USB controller.</li></ul><!--EndFragment-->
 </body>
 </html>
