@@ -40,8 +40,3 @@
 <p dir="ltr" style="">A <em>linear feedback shift register</em> is a shift register whose new input bit is the XOR of a few chosen bits. A 16-bit LFSR with the right taps cycles through 65,535 values in an order that looks random. It costs only a register and a few XOR gates, which is why it is the standard way to get randomness in hardware. We use it to decide when and where enemy missiles spawn.</p>
 
 <h2 dir="ltr" style="">Further reading</h2>
-
-<ul dir="ltr" style="">
-<li>TODO: add links you actually used, for example the DE2-115 User Manual (Terasic), a VGA timing reference such as tinyvga.com, a PS/2 protocol reference such as the Computer Engineering Mini-Reference (the standard PS/2 keyboard document), and the Wikipedia article on LFSRs.</li></ul><!--EndFragment-->
-</body>
-</html>
