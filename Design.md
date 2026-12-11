@@ -1,200 +1,155 @@
-<html>
-<body>
-<!--StartFragment--><h1 dir="ltr" style="">Design</h1>
+# Design
 
-<p dir="ltr" style="">This page explains how the design works so you can modify it. All code is in the repository in <code dir="ltr">Missile_Command.v</code>.</p>
+All code is in the repository in `Missile_Command.v`. This section explains how it works so you can modify it.
 
-<h2 dir="ltr" style="">1. Block diagram</h2>
+## 1. Block diagram
 
-<div dir="ltr" style=""><div dir="ltr" role="img" aria-label="Mermaid diagram: PS/2 port 1, ps2_keyboard, PS/2 port 2, ps2_keyboard, OR, Top-level game logic crosshair, explosion, score, cities, started flag, enemy 0, enemy 1, enemy 2, enemy 3, killed, city_hit, draw, text_line x4 title / game over text, Per-pixel color mux, VGA timing px, py counters, VGA output regs R G B HS VS"><svg id="mermaid-rr6-c" width="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="flowchart" style="max-width: 1752.984375px;" viewBox="0 0 1752.984375 572.3999633789062" aria-roledescription="flowchart-v2"><style>#mermaid-rr6-c { font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Kohinoor Devanagari", "Kohinoor Bangla", "Kohinoor Telugu", "Tamil Sangam MN", "Kohinoor Gujarati", "Malayalam Sangam MN", "Nirmala UI", "Noto Sans Devanagari UI", "Noto Sans Devanagari", "Noto Sans Bengali UI", "Noto Sans Bengali", "Noto Sans Telugu UI", "Noto Sans Telugu", "Noto Sans Tamil UI", "Noto Sans Tamil", "Noto Sans Gujarati UI", "Noto Sans Gujarati", "Noto Sans Kannada UI", "Noto Sans Kannada", "Noto Sans Malayalam UI", "Noto Sans Malayalam", Thonburi, "Leelawadee UI", "Noto Sans Thai UI", "Noto Sans Thai", Kefa, Ebrima, "Noto Sans Ethiopic", "Abyssinica SIL", sans-serif, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; font-size: 16px; fill: rgb(25, 25, 25); }
-#mermaid-rr6-c .edge-animation-slow { stroke-dashoffset: 900; animation: 50s linear 0s infinite normal none running dash; stroke-linecap: round; stroke-dasharray: 9, 5 !important; }
-#mermaid-rr6-c .edge-animation-fast { stroke-dashoffset: 900; animation: 20s linear 0s infinite normal none running dash; stroke-linecap: round; stroke-dasharray: 9, 5 !important; }
-#mermaid-rr6-c .error-icon { fill: rgb(204, 120, 92); }
-#mermaid-rr6-c .error-text { fill: rgb(51, 135, 163); stroke: rgb(51, 135, 163); }
-#mermaid-rr6-c .edge-thickness-normal { stroke-width: 1px; }
-#mermaid-rr6-c .edge-thickness-thick { stroke-width: 3.5px; }
-#mermaid-rr6-c .edge-pattern-solid { stroke-dasharray: 0; }
-#mermaid-rr6-c .edge-thickness-invisible { stroke-width: 0; fill: none; }
-#mermaid-rr6-c .edge-pattern-dashed { stroke-dasharray: 3; }
-#mermaid-rr6-c .edge-pattern-dotted { stroke-dasharray: 2; }
-#mermaid-rr6-c .marker { fill: rgb(145, 145, 145); stroke: rgb(145, 145, 145); }
-#mermaid-rr6-c .marker.cross { stroke: rgb(145, 145, 145); }
-#mermaid-rr6-c svg { font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Kohinoor Devanagari", "Kohinoor Bangla", "Kohinoor Telugu", "Tamil Sangam MN", "Kohinoor Gujarati", "Malayalam Sangam MN", "Nirmala UI", "Noto Sans Devanagari UI", "Noto Sans Devanagari", "Noto Sans Bengali UI", "Noto Sans Bengali", "Noto Sans Telugu UI", "Noto Sans Telugu", "Noto Sans Tamil UI", "Noto Sans Tamil", "Noto Sans Gujarati UI", "Noto Sans Gujarati", "Noto Sans Kannada UI", "Noto Sans Kannada", "Noto Sans Malayalam UI", "Noto Sans Malayalam", Thonburi, "Leelawadee UI", "Noto Sans Thai UI", "Noto Sans Thai", Kefa, Ebrima, "Noto Sans Ethiopic", "Abyssinica SIL", sans-serif, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; font-size: 16px; }
-#mermaid-rr6-c p { margin: 0px; }
-#mermaid-rr6-c .label { font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Kohinoor Devanagari", "Kohinoor Bangla", "Kohinoor Telugu", "Tamil Sangam MN", "Kohinoor Gujarati", "Malayalam Sangam MN", "Nirmala UI", "Noto Sans Devanagari UI", "Noto Sans Devanagari", "Noto Sans Bengali UI", "Noto Sans Bengali", "Noto Sans Telugu UI", "Noto Sans Telugu", "Noto Sans Tamil UI", "Noto Sans Tamil", "Noto Sans Gujarati UI", "Noto Sans Gujarati", "Noto Sans Kannada UI", "Noto Sans Kannada", "Noto Sans Malayalam UI", "Noto Sans Malayalam", Thonburi, "Leelawadee UI", "Noto Sans Thai UI", "Noto Sans Thai", Kefa, Ebrima, "Noto Sans Ethiopic", "Abyssinica SIL", sans-serif, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; color: rgb(25, 25, 25); }
-#mermaid-rr6-c .cluster-label text { fill: rgb(51, 135, 163); }
-#mermaid-rr6-c .cluster-label span { color: rgb(51, 135, 163); }
-#mermaid-rr6-c .cluster-label span p { background-color: transparent; }
-#mermaid-rr6-c .label text, #mermaid-rr6-c span { fill: rgb(25, 25, 25); color: rgb(25, 25, 25); }
-#mermaid-rr6-c .node rect, #mermaid-rr6-c .node circle, #mermaid-rr6-c .node ellipse, #mermaid-rr6-c .node polygon, #mermaid-rr6-c .node path { fill: rgb(240, 240, 240); stroke: rgb(216, 216, 216); stroke-width: 1px; }
-#mermaid-rr6-c .rough-node .label text, #mermaid-rr6-c .node .label text, #mermaid-rr6-c .image-shape .label, #mermaid-rr6-c .icon-shape .label { text-anchor: middle; }
-#mermaid-rr6-c .node .katex path { fill: rgb(0, 0, 0); stroke: rgb(0, 0, 0); stroke-width: 1px; }
-#mermaid-rr6-c .rough-node .label, #mermaid-rr6-c .node .label, #mermaid-rr6-c .image-shape .label, #mermaid-rr6-c .icon-shape .label { text-align: center; }
-#mermaid-rr6-c .node.clickable { cursor: pointer; }
-#mermaid-rr6-c .root .anchor path { stroke-width: 0; stroke: rgb(145, 145, 145); fill: rgb(145, 145, 145) !important; }
-#mermaid-rr6-c .arrowheadPath { fill: rgb(11, 11, 11); }
-#mermaid-rr6-c .edgePaths .path { stroke: rgb(145, 145, 145); stroke-width: 1px; }
-#mermaid-rr6-c .flowchart-link { stroke: rgb(145, 145, 145); fill: none; }
-#mermaid-rr6-c .edgeLabel { background-color: rgb(232, 232, 232); text-align: center; }
-#mermaid-rr6-c .edgeLabel p { background-color: rgb(232, 232, 232); }
-#mermaid-rr6-c .edgeLabel rect { opacity: 0.5; background-color: rgb(232, 232, 232); fill: rgb(232, 232, 232); }
-#mermaid-rr6-c .labelBkg { background-color: rgba(232, 232, 232, 0.5); }
-#mermaid-rr6-c .cluster rect { fill: rgb(255, 255, 255); stroke: rgb(145, 145, 145); stroke-width: 1px; }
-#mermaid-rr6-c .cluster text { fill: rgb(51, 135, 163); }
-#mermaid-rr6-c .cluster span { color: rgb(51, 135, 163); }
-#mermaid-rr6-c .node .collapsed-indicator { fill: rgb(145, 145, 145); stroke: none; opacity: 0.6; }
-#mermaid-rr6-c .node .collapsed-separator { stroke: rgb(145, 145, 145); stroke-width: 0.75px; }
-#mermaid-rr6-c div.mermaidTooltip { position: absolute; text-align: center; max-width: 200px; padding: 2px; font-family: system-ui, "Segoe UI", Roboto, Helvetica, Arial, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Kohinoor Devanagari", "Kohinoor Bangla", "Kohinoor Telugu", "Tamil Sangam MN", "Kohinoor Gujarati", "Malayalam Sangam MN", "Nirmala UI", "Noto Sans Devanagari UI", "Noto Sans Devanagari", "Noto Sans Bengali UI", "Noto Sans Bengali", "Noto Sans Telugu UI", "Noto Sans Telugu", "Noto Sans Tamil UI", "Noto Sans Tamil", "Noto Sans Gujarati UI", "Noto Sans Gujarati", "Noto Sans Kannada UI", "Noto Sans Kannada", "Noto Sans Malayalam UI", "Noto Sans Malayalam", Thonburi, "Leelawadee UI", "Noto Sans Thai UI", "Noto Sans Thai", Kefa, Ebrima, "Noto Sans Ethiopic", "Abyssinica SIL", sans-serif, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", sans-serif; font-size: 12px; background: rgb(204, 120, 92); border: 1px solid rgb(138, 115, 107); border-radius: 2px; pointer-events: none; z-index: 100; }
-#mermaid-rr6-c .flowchartTitleText { text-anchor: middle; font-size: 18px; fill: rgb(25, 25, 25); }
-#mermaid-rr6-c rect.text { fill: none; stroke-width: 0; }
-#mermaid-rr6-c .icon-shape, #mermaid-rr6-c .image-shape { background-color: rgb(232, 232, 232); text-align: center; }
-#mermaid-rr6-c .icon-shape p, #mermaid-rr6-c .image-shape p { background-color: rgb(232, 232, 232); padding: 2px; }
-#mermaid-rr6-c .icon-shape .label rect, #mermaid-rr6-c .image-shape .label rect { opacity: 0.5; background-color: rgb(232, 232, 232); fill: rgb(232, 232, 232); }
-#mermaid-rr6-c .label-icon { display: inline-block; height: 1em; overflow: visible; vertical-align: -0.125em; }
-#mermaid-rr6-c .node .label-icon path { fill: currentcolor; stroke: revert; stroke-width: revert; }
-#mermaid-rr6-c .node .neo-node { stroke: rgb(216, 216, 216); }
-#mermaid-rr6-c [data-look="neo"].node rect, #mermaid-rr6-c [data-look="neo"].cluster rect, #mermaid-rr6-c [data-look="neo"].node polygon { stroke: url("#mermaid-rr6-c-gradient"); filter: drop-shadow(rgb(185, 185, 185) 1px 2px 2px); }
-#mermaid-rr6-c [data-look="neo"].swimlane.cluster rect { filter: none; }
-#mermaid-rr6-c [data-look="neo"].node path { stroke: url("#mermaid-rr6-c-gradient"); stroke-width: 1px; }
-#mermaid-rr6-c [data-look="neo"].node .outer-path { filter: drop-shadow(rgb(185, 185, 185) 1px 2px 2px); }
-#mermaid-rr6-c [data-look="neo"].node .neo-line path { stroke: rgb(216, 216, 216); filter: none; }
-#mermaid-rr6-c [data-look="neo"].node circle { stroke: url("#mermaid-rr6-c-gradient"); filter: drop-shadow(rgb(185, 185, 185) 1px 2px 2px); }
-#mermaid-rr6-c [data-look="neo"].node circle .state-start { fill: rgb(0, 0, 0); }
-#mermaid-rr6-c [data-look="neo"].icon-shape .icon { fill: url("#mermaid-rr6-c-gradient"); filter: drop-shadow(rgb(185, 185, 185) 1px 2px 2px); }
-#mermaid-rr6-c [data-look="neo"].icon-shape .icon-neo path { stroke: url("#mermaid-rr6-c-gradient"); filter: drop-shadow(rgb(185, 185, 185) 1px 2px 2px); }
-#mermaid-rr6-c .label text[style*="fill"] tspan, #mermaid-rr6-c .cluster-label text[style*="fill"] tspan { fill: inherit !important; }
-#mermaid-rr6-c .mindmap-node .label { transform: translate(-50%, -50%); transform-box: fill-box; }
-#mermaid-rr6-c text.journey-section { fill: inherit; }
-#mermaid-rr6-c .commit0, #mermaid-rr6-c .commit-highlight0 { fill: rgb(135, 135, 135); }
-#mermaid-rr6-c .commit0, #mermaid-rr6-c .arrow0, #mermaid-rr6-c .commit-highlight0 { stroke: rgb(135, 135, 135); }
-#mermaid-rr6-c .label0 { fill: rgba(11, 11, 11, 0.05); }
-#mermaid-rr6-c .branch-label0 { fill: rgba(0, 0, 0, 0.6); }
-#mermaid-rr6-c .commit-highlight1 { fill: rgb(37, 125, 224); stroke: rgb(37, 125, 224); }
-#mermaid-rr6-c .label1 { fill: rgb(229, 239, 251); }
-#mermaid-rr6-c .branch-label1 { fill: rgb(23, 87, 172); }
-#mermaid-rr6-c .commit-highlight2 { fill: rgb(244, 114, 48); stroke: rgb(244, 114, 48); }
-#mermaid-rr6-c .label2 { fill: rgb(249, 233, 224); }
-#mermaid-rr6-c .branch-label2 { fill: rgb(144, 55, 15); }
-#mermaid-rr6-c .commit-highlight3 { fill: rgb(0, 184, 148); stroke: rgb(0, 184, 148); }
-#mermaid-rr6-c .label3 { fill: rgb(219, 241, 237); }
-#mermaid-rr6-c .branch-label3 { fill: rgb(0, 100, 88); }
-#mermaid-rr6-c .commit-highlight4 { fill: rgb(242, 166, 0); stroke: rgb(242, 166, 0); }
-#mermaid-rr6-c .label4 { fill: rgb(255, 246, 227); }
-#mermaid-rr6-c .branch-label4 { fill: rgb(137, 89, 2); }
-#mermaid-rr6-c .commit-highlight5 { fill: rgb(238, 127, 172); stroke: rgb(238, 127, 172); }
-#mermaid-rr6-c .label5 { fill: rgb(249, 233, 239); }
-#mermaid-rr6-c .branch-label5 { fill: rgb(144, 37, 82); }
-#mermaid-rr6-c .commit-highlight6 { fill: rgb(0, 138, 23); stroke: rgb(0, 138, 23); }
-#mermaid-rr6-c .label6 { fill: rgb(222, 242, 224); }
-#mermaid-rr6-c .branch-label6 { fill: rgb(0, 108, 16); }
-#mermaid-rr6-c .commit-highlight7 { fill: rgb(106, 76, 226); stroke: rgb(106, 76, 226); }
-#mermaid-rr6-c .label7 { fill: rgb(239, 236, 252); }
-#mermaid-rr6-c .branch-label7 { fill: rgb(84, 55, 184); }
-#mermaid-rr6-c .commit-merge, #mermaid-rr6-c .commit-reverse, #mermaid-rr6-c .commit-highlight-inner { fill: rgb(240, 240, 240); stroke: rgb(240, 240, 240); }
-#mermaid-rr6-c .section--1 rect, #mermaid-rr6-c .section--1 path, #mermaid-rr6-c .section--1 circle, #mermaid-rr6-c .section--1 polygon { fill: rgb(229, 239, 251); }
-#mermaid-rr6-c .section--1 .node-bkg, #mermaid-rr6-c .section--1 .label-container { stroke: rgb(37, 125, 224); }
-#mermaid-rr6-c .section--1 text { fill: rgb(23, 87, 172); }
-#mermaid-rr6-c .section-0 rect, #mermaid-rr6-c .section-0 path, #mermaid-rr6-c .section-0 circle, #mermaid-rr6-c .section-0 polygon { fill: rgb(249, 233, 224); }
-#mermaid-rr6-c .section-0 .node-bkg, #mermaid-rr6-c .section-0 .label-container { stroke: rgb(244, 114, 48); }
-#mermaid-rr6-c .section-0 text { fill: rgb(144, 55, 15); }
-#mermaid-rr6-c .section-1 rect, #mermaid-rr6-c .section-1 path, #mermaid-rr6-c .section-1 circle, #mermaid-rr6-c .section-1 polygon { fill: rgb(219, 241, 237); }
-#mermaid-rr6-c .section-1 .node-bkg, #mermaid-rr6-c .section-1 .label-container { stroke: rgb(0, 184, 148); }
-#mermaid-rr6-c .section-1 text { fill: rgb(0, 100, 88); }
-#mermaid-rr6-c .section-2 rect, #mermaid-rr6-c .section-2 path, #mermaid-rr6-c .section-2 circle, #mermaid-rr6-c .section-2 polygon { fill: rgb(255, 246, 227); }
-#mermaid-rr6-c .section-2 .node-bkg, #mermaid-rr6-c .section-2 .label-container { stroke: rgb(242, 166, 0); }
-#mermaid-rr6-c .section-2 text { fill: rgb(137, 89, 2); }
-#mermaid-rr6-c .section-3 rect, #mermaid-rr6-c .section-3 path, #mermaid-rr6-c .section-3 circle, #mermaid-rr6-c .section-3 polygon { fill: rgb(249, 233, 239); }
-#mermaid-rr6-c .section-3 .node-bkg, #mermaid-rr6-c .section-3 .label-container { stroke: rgb(238, 127, 172); }
-#mermaid-rr6-c .section-3 text { fill: rgb(144, 37, 82); }
-#mermaid-rr6-c .section-4 rect, #mermaid-rr6-c .section-4 path, #mermaid-rr6-c .section-4 circle, #mermaid-rr6-c .section-4 polygon { fill: rgb(222, 242, 224); }
-#mermaid-rr6-c .section-4 .node-bkg, #mermaid-rr6-c .section-4 .label-container { stroke: rgb(0, 138, 23); }
-#mermaid-rr6-c .section-4 text { fill: rgb(0, 108, 16); }
-#mermaid-rr6-c .section-5 rect, #mermaid-rr6-c .section-5 path, #mermaid-rr6-c .section-5 circle, #mermaid-rr6-c .section-5 polygon { fill: rgb(239, 236, 252); }
-#mermaid-rr6-c .section-5 .node-bkg, #mermaid-rr6-c .section-5 .label-container { stroke: rgb(106, 76, 226); }
-#mermaid-rr6-c .section-5 text { fill: rgb(84, 55, 184); }
-#mermaid-rr6-c .section-6 rect, #mermaid-rr6-c .section-6 path, #mermaid-rr6-c .section-6 circle, #mermaid-rr6-c .section-6 polygon { fill: rgb(251, 232, 232); }
-#mermaid-rr6-c .section-6 .node-bkg, #mermaid-rr6-c .section-6 .label-container { stroke: rgb(236, 70, 71); }
-#mermaid-rr6-c .section-6 text { fill: rgb(164, 37, 40); }
-#mermaid-rr6-c .section-7 rect, #mermaid-rr6-c .section-7 path, #mermaid-rr6-c .section-7 circle, #mermaid-rr6-c .section-7 polygon { fill: rgb(239, 239, 239); }
-#mermaid-rr6-c .section-7 .node-bkg, #mermaid-rr6-c .section-7 .label-container { stroke: rgb(194, 194, 194); }
-#mermaid-rr6-c .section-7 text { fill: rgba(0, 0, 0, 0.6); }
-#mermaid-rr6-c .section-8 rect, #mermaid-rr6-c .section-8 path, #mermaid-rr6-c .section-8 circle, #mermaid-rr6-c .section-8 polygon { fill: rgb(239, 239, 239); }
-#mermaid-rr6-c .section-8 .node-bkg, #mermaid-rr6-c .section-8 .label-container { stroke: rgb(194, 194, 194); }
-#mermaid-rr6-c .section-8 text { fill: rgba(0, 0, 0, 0.6); }
-#mermaid-rr6-c .section-9 rect, #mermaid-rr6-c .section-9 path, #mermaid-rr6-c .section-9 circle, #mermaid-rr6-c .section-9 polygon { fill: rgb(239, 239, 239); }
-#mermaid-rr6-c .section-9 .node-bkg, #mermaid-rr6-c .section-9 .label-container { stroke: rgb(194, 194, 194); }
-#mermaid-rr6-c .section-9 text { fill: rgba(0, 0, 0, 0.6); }
-#mermaid-rr6-c .section-10 rect, #mermaid-rr6-c .section-10 path, #mermaid-rr6-c .section-10 circle, #mermaid-rr6-c .section-10 polygon { fill: rgb(239, 239, 239); }
-#mermaid-rr6-c .section-10 .node-bkg, #mermaid-rr6-c .section-10 .label-container { stroke: rgb(194, 194, 194); }
-#mermaid-rr6-c .section-10 text { fill: rgba(0, 0, 0, 0.6); }
-#mermaid-rr6-c .section-root rect, #mermaid-rr6-c .section-root path, #mermaid-rr6-c .section-root circle, #mermaid-rr6-c .section-root polygon { fill: rgb(239, 239, 239); }
-#mermaid-rr6-c .section-root .node-bkg, #mermaid-rr6-c .section-root .label-container { stroke: rgb(135, 135, 135); }
-#mermaid-rr6-c .section-root text { fill: rgba(0, 0, 0, 0.6); }
-#mermaid-rr6-c .eventWrapper { filter: none; }
-#mermaid-rr6-c .pieOuterCircle { fill: rgb(255, 255, 255); }
-#mermaid-rr6-c .pieCircle.highlighted, #mermaid-rr6-c .pieCircle.highlightedOnHover:hover { opacity: 0.7; }
-#mermaid-rr6-c .legend &gt; rect[width="18"] { opacity: 0.7; stroke: rgb(0, 0, 0) !important; }
-#mermaid-rr6-c rect.treemapSection { fill-opacity: 0.3; }
-#mermaid-rr6-c rect.treemapSection[style*="fill"] { fill-opacity: 0.6; }
-#mermaid-rr6-c .block .node .cluster, #mermaid-rr6-c .statediagram-state rect.divider { stroke: rgb(145, 145, 145); }
-#mermaid-rr6-c :root { --mermaid-font-family: system-ui,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","PingFang TC","Hiragino Sans","Apple SD Gothic Neo","Kohinoor Devanagari","Kohinoor Bangla","Kohinoor Telugu","Tamil Sangam MN","Kohinoor Gujarati","Malayalam Sangam MN","Nirmala UI","Noto Sans Devanagari UI","Noto Sans Devanagari","Noto Sans Bengali UI","Noto Sans Bengali","Noto Sans Telugu UI","Noto Sans Telugu","Noto Sans Tamil UI","Noto Sans Tamil","Noto Sans Gujarati UI","Noto Sans Gujarati","Noto Sans Kannada UI","Noto Sans Kannada","Noto Sans Malayalam UI","Noto Sans Malayalam",Thonburi,"Leelawadee UI","Noto Sans Thai UI","Noto Sans Thai",Kefa,Ebrima,"Noto Sans Ethiopic","Abyssinica SIL",sans-serif,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","PingFang TC","Hiragino Sans","Apple SD Gothic Neo",sans-serif; }</style><g><marker id="mermaid-rr6-c_flowchart-v2-pointEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-rr6-c_flowchart-v2-pointStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="4.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="8" markerHeight="8" orient="auto"><path d="M 0 5 L 10 10 L 10 0 z" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-rr6-c_flowchart-v2-pointEnd-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="11.5" refY="7" markerUnits="userSpaceOnUse" markerWidth="10.5" markerHeight="14" orient="auto"><path d="M 0 0 L 11.5 7 L 0 14 z" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-rr6-c_flowchart-v2-pointStart-margin" class="marker flowchart-v2" viewBox="0 0 11.5 14" refX="1" refY="7" markerUnits="userSpaceOnUse" markerWidth="11.5" markerHeight="14" orient="auto"><polygon points="0,7 11.5,14 11.5,0" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker id="mermaid-rr6-c_flowchart-v2-circleEnd" class="marker flowchart-v2" viewBox="0 0 10 10" refX="11" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-rr6-c_flowchart-v2-circleStart" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-1" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-rr6-c_flowchart-v2-circleEnd-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refY="5" refX="12.25" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-rr6-c_flowchart-v2-circleStart-margin" class="marker flowchart-v2" viewBox="0 0 10 10" refX="-2" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><circle cx="5" cy="5" r="5" class="arrowMarkerPath" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker id="mermaid-rr6-c_flowchart-v2-crossEnd" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="12" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-rr6-c_flowchart-v2-crossStart" class="marker cross flowchart-v2" viewBox="0 0 11 11" refX="-1" refY="5.2" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M 1,1 l 9,9 M 10,1 l -9,9" class="arrowMarkerPath" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker id="mermaid-rr6-c_flowchart-v2-crossEnd-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="17.7" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5;"></path></marker><marker id="mermaid-rr6-c_flowchart-v2-crossStart-margin" class="marker cross flowchart-v2" viewBox="0 0 15 15" refX="-3.5" refY="7.5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M 1,1 L 14,14 M 1,14 L 14,1" class="arrowMarkerPath" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"><path d="M147.684,177.25L151.881,177.25C156.078,177.25,164.473,177.25,172.17,177.25C179.867,177.25,186.867,177.25,190.367,177.25L193.867,177.25" id="mermaid-rr6-c-L_KB1_K1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_KB1_K1_0" data-points="W3sieCI6MTQ3LjY4MzU5Mzc1LCJ5IjoxNzcuMjV9LHsieCI6MTcyLjg2NzE4NzUsInkiOjE3Ny4yNX0seyJ4IjoxOTcuODY3MTg3NSwieSI6MTc3LjI1fV0=" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M147.867,278.25L152.034,278.25C156.201,278.25,164.534,278.25,172.201,278.25C179.867,278.25,186.867,278.25,190.367,278.25L193.867,278.25" id="mermaid-rr6-c-L_KB2_K2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_KB2_K2_0" data-points="W3sieCI6MTQ3Ljg2NzE4NzUsInkiOjI3OC4yNX0seyJ4IjoxNzIuODY3MTg3NSwieSI6Mjc4LjI1fSx7IngiOjE5Ny44NjcxODc1LCJ5IjoyNzguMjV9XQ==" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M355.305,177.25L359.471,177.25C363.638,177.25,371.971,177.25,390.846,184.084C409.72,190.918,439.136,204.587,453.844,211.421L468.551,218.255" id="mermaid-rr6-c-L_K1_OR_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_K1_OR_0" data-points="W3sieCI6MzU1LjMwNDY4NzUsInkiOjE3Ny4yNX0seyJ4IjozODAuMzA0Njg3NSwieSI6MTc3LjI1fSx7IngiOjQ3Mi4xNzg4MjEzNDkwMTQzNiwieSI6MjE5Ljk0MDk5MjgyNTgyMzM0fV0=" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M355.305,278.25L359.471,278.25C363.638,278.25,371.971,278.25,390.846,271.416C409.72,264.582,439.136,250.913,453.844,244.079L468.551,237.245" id="mermaid-rr6-c-L_K2_OR_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_K2_OR_0" data-points="W3sieCI6MzU1LjMwNDY4NzUsInkiOjI3OC4yNX0seyJ4IjozODAuMzA0Njg3NSwieSI6Mjc4LjI1fSx7IngiOjQ3Mi4xNzg4MjEzNDkwMTQzNiwieSI6MjM1LjU1OTAwNzE3NDE3NjY2fV0=" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M507.516,227.75L522.54,227.75C537.565,227.75,567.615,227.75,586.141,227.986C604.667,228.222,611.67,228.694,615.172,228.93L618.673,229.166" id="mermaid-rr6-c-L_OR_TOP_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_OR_TOP_0" data-points="W3sieCI6NTA3LjUxNTYyNSwieSI6MjI3Ljc1fSx7IngiOjU5Ny42NjQwNjI1LCJ5IjoyMjcuNzV9LHsieCI6NjIyLjY2NDA2MjUsInkiOjIyOS40MzUzNjM2Njk4Nzk0fV0=" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M789.278,194.65L818.591,165.458C847.903,136.267,906.528,77.883,958.467,50.275C1010.406,22.666,1055.659,25.832,1078.285,27.415L1100.912,28.999" id="mermaid-rr6-c-L_TOP_E0_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOP_E0_0" data-points="W3sieCI6Nzg5LjI3ODE5MzI3MDIxNzksInkiOjE5NC42NTAwMDE1MjU4Nzg5fSx7IngiOjk2NS4xNTIzNDM3NSwieSI6MTkuNX0seyJ4IjoxMTA0LjkwMjM0Mzc1LCJ5IjoyOS4yNzc3MjU3MTk4NjMzNDh9XQ==" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M815.837,194.65L840.723,179.292C865.609,163.933,915.381,133.217,962.93,121.483C1010.48,109.749,1055.808,116.998,1078.472,120.622L1101.136,124.247" id="mermaid-rr6-c-L_TOP_E1_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOP_E1_0" data-points="W3sieCI6ODE1LjgzNzA4NDUxOTIyNDIsInkiOjE5NC42NTAwMDE1MjU4Nzg5fSx7IngiOjk2NS4xNTIzNDM3NSwieSI6MTAyLjV9LHsieCI6MTEwNS4wODU5Mzc1LCJ5IjoxMjQuODc4NDQ4MDIzNDI2MDZ9XQ==" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M869.336,218.475L885.305,215.979C901.275,213.483,933.214,208.492,971.816,209.615C1010.419,210.739,1055.686,217.978,1078.319,221.598L1100.953,225.217" id="mermaid-rr6-c-L_TOP_E2_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOP_E2_0" data-points="W3sieCI6ODY5LjMzNTkzNzUsInkiOjIxOC40NzQ1NjkwOTYxMjY3N30seyJ4Ijo5NjUuMTUyMzQzNzUsInkiOjIwMy41fSx7IngiOjExMDQuOTAyMzQzNzUsInkiOjIyNS44NDkwODczNTk2ODc2NH1d" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M869.336,275.316L885.305,280.18C901.275,285.044,933.214,294.772,971.847,303.26C1010.48,311.749,1055.808,318.998,1078.472,322.622L1101.136,326.247" id="mermaid-rr6-c-L_TOP_E3_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOP_E3_0" data-points="W3sieCI6ODY5LjMzNTkzNzUsInkiOjI3NS4zMTU5ODU3NzYxNjE3fSx7IngiOjk2NS4xNTIzNDM3NSwieSI6MzA0LjV9LHsieCI6MTEwNS4wODU5Mzc1LCJ5IjozMjYuODc4NDQ4MDIzNDI2MX1d" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M1104.902,44.508L1081.611,48.757C1058.319,53.005,1011.736,61.503,961.832,86.121C911.929,110.74,858.706,151.479,832.095,171.849L805.483,192.219" id="mermaid-rr6-c-L_E0_TOP_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E0_TOP_0" data-points="W3sieCI6MTEwNC45MDIzNDM3NSwieSI6NDQuNTA4MDcyMjMwMzU2Mjd9LHsieCI6OTY1LjE1MjM0Mzc1LCJ5Ijo3MH0seyJ4Ijo4MDIuMzA2Nzk5ODg4MDc3OSwieSI6MTk0LjY1MDAwMTUyNTg3ODl9XQ==" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M1105.086,145.475L1081.764,149.729C1058.441,153.983,1011.797,162.492,973.143,171.416C934.489,180.34,903.826,189.679,888.494,194.349L873.162,199.019" id="mermaid-rr6-c-L_E1_TOP_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E1_TOP_0" data-points="W3sieCI6MTEwNS4wODU5Mzc1LCJ5IjoxNDUuNDc0NTgyNzIzMjc5NjR9LHsieCI6OTY1LjE1MjM0Mzc1LCJ5IjoxNzF9LHsieCI6ODY5LjMzNTkzNzUsInkiOjIwMC4xODQwMTQyMjM4MzgzfV0=" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M1104.902,246.508L1081.611,250.757C1058.319,255.005,1011.736,263.503,973.133,265.359C934.531,267.214,903.909,262.429,888.599,260.036L873.288,257.643" id="mermaid-rr6-c-L_E2_TOP_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E2_TOP_0" data-points="W3sieCI6MTEwNC45MDIzNDM3NSwieSI6MjQ2LjUwODA3MjIzMDM1NjI4fSx7IngiOjk2NS4xNTIzNDM3NSwieSI6MjcyfSx7IngiOjg2OS4zMzU5Mzc1LCJ5IjoyNTcuMDI1NDMwOTAzODczMjZ9XQ==" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M1105.086,342.062L1081.764,344.219C1058.441,346.375,1011.797,350.687,965.963,340.8C920.13,330.912,875.108,306.825,852.596,294.781L830.085,282.737" id="mermaid-rr6-c-L_E3_TOP_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_E3_TOP_0" data-points="W3sieCI6MTEwNS4wODU5Mzc1LCJ5IjozNDIuMDYyNDU5NzM2NDU2OH0seyJ4Ijo5NjUuMTUyMzQzNzUsInkiOjM1NX0seyJ4Ijo4MjYuNTU4MzQyNjk3MDE1NCwieSI6MjgwLjg0OTk5ODQ3NDEyMTF9XQ==" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M786.53,280.85L816.3,312.508C846.071,344.167,905.611,407.483,950.685,439.142C995.758,470.8,1026.363,470.8,1041.666,470.8L1056.969,470.8" id="mermaid-rr6-c-L_TOP_TXT_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOP_TXT_0" data-points="W3sieCI6Nzg2LjUyOTc4MjA3MzE0NjYsInkiOjI4MC44NDk5OTg0NzQxMjExfSx7IngiOjk2NS4xNTIzNDM3NSwieSI6NDcwLjc5OTk5OTIzNzA2MDU1fSx7IngiOjEwNjAuOTY4NzUsInkiOjQ3MC43OTk5OTkyMzcwNjA1NX1d" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M803.682,280.85L830.594,300.958C857.506,321.067,911.329,361.283,971.59,381.392C1031.852,401.5,1098.551,401.5,1153.447,401.5C1208.344,401.5,1251.438,401.5,1284.878,407.756C1318.318,414.013,1342.104,426.525,1353.997,432.781L1365.891,439.038" id="mermaid-rr6-c-L_TOP_MIX_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TOP_MIX_0" data-points="W3sieCI6ODAzLjY4MjIzMzE2Nzc4NjYsInkiOjI4MC44NDk5OTg0NzQxMjExfSx7IngiOjk2NS4xNTIzNDM3NSwieSI6NDAxLjV9LHsieCI6MTE2NS4yNSwieSI6NDAxLjV9LHsieCI6MTI5NC41MzEyNSwieSI6NDAxLjV9LHsieCI6MTM2OS40MzA3MTA0MjM4NTI4LCJ5Ijo0NDAuODk5OTk5NjE4NTMwM31d" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M1269.531,470.8L1273.698,470.8C1277.865,470.8,1286.198,470.8,1293.865,470.675C1301.532,470.55,1308.533,470.301,1312.033,470.176L1315.534,470.051" id="mermaid-rr6-c-L_TXT_MIX_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TXT_MIX_0" data-points="W3sieCI6MTI2OS41MzEyNSwieSI6NDcwLjc5OTk5OTIzNzA2MDU1fSx7IngiOjEyOTQuNTMxMjUsInkiOjQ3MC43OTk5OTkyMzcwNjA1NX0seyJ4IjoxMzE5LjUzMTI1LCJ5Ijo0NjkuOTA4NDA4NjM1NTM0Njd9XQ==" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M572.664,537.8L576.831,538.183C580.997,538.566,589.331,539.333,618.22,539.717C647.109,540.1,696.555,540.1,757.803,540.1C819.051,540.1,892.102,540.1,961.977,540.1C1031.852,540.1,1098.551,540.1,1153.447,540.1C1208.344,540.1,1251.438,540.1,1285.86,532.409C1320.282,524.717,1346.034,509.334,1358.909,501.643L1371.785,493.951" id="mermaid-rr6-c-L_TIM_MIX_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TIM_MIX_0" data-points="W3sieCI6NTcyLjY2NDA2MjUsInkiOjUzNy43OTk2NjA2MTE5OTc2fSx7IngiOjU5Ny42NjQwNjI1LCJ5Ijo1NDAuMDk5OTk4NDc0MTIxMX0seyJ4Ijo3NDYsInkiOjU0MC4wOTk5OTg0NzQxMjExfSx7IngiOjk2NS4xNTIzNDM3NSwieSI6NTQwLjA5OTk5ODQ3NDEyMTF9LHsieCI6MTE2NS4yNSwieSI6NTQwLjA5OTk5ODQ3NDEyMTF9LHsieCI6MTI5NC41MzEyNSwieSI6NTQwLjA5OTk5ODQ3NDEyMTF9LHsieCI6MTM3NS4yMTg4MzQxNDA0MDg3LCJ5Ijo0OTEuODk5OTk5NjE4NTMwM31d" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M572.664,500.033L576.831,498.536C580.997,497.039,589.331,494.044,613.677,458.089C638.022,422.134,678.38,353.218,698.56,318.76L718.739,284.302" id="mermaid-rr6-c-L_TIM_TOP_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_TIM_TOP_0" data-points="W3sieCI6NTcyLjY2NDA2MjUsInkiOjUwMC4wMzI4MTg0MTMxNTA5NX0seyJ4Ijo1OTcuNjY0MDYyNSwieSI6NDkxLjA0OTk5OTIzNzA2MDU1fSx7IngiOjcyMC43NjAwNTI1MTAyMDk4LCJ5IjoyODAuODQ5OTk4NDc0MTIxMX1d" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path><path d="M1516.281,466.4L1520.448,466.4C1524.615,466.4,1532.948,466.4,1540.615,466.4C1548.281,466.4,1555.281,466.4,1558.781,466.4L1562.281,466.4" id="mermaid-rr6-c-L_MIX_VGA_0" class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" style=";" data-edge="true" data-et="edge" data-id="L_MIX_VGA_0" data-points="W3sieCI6MTUxNi4yODEyNSwieSI6NDY2LjM5OTk5OTYxODUzMDN9LHsieCI6MTU0MS4yODEyNSwieSI6NDY2LjM5OTk5OTYxODUzMDN9LHsieCI6MTU2Ni4yODEyNSwieSI6NDY2LjM5OTk5OTYxODUzMDN9XQ==" data-look="classic" marker-end="url(#mermaid-rr6-c_flowchart-v2-pointEnd)"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_KB1_K1_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_KB2_K2_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_K1_OR_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_K2_OR_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_OR_TOP_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_TOP_E0_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_TOP_E1_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_TOP_E2_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_TOP_E3_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel" transform="translate(940.13097, 89.15259)"><g class="label" data-id="L_E0_TOP_0" transform="translate(-0.21484375, -9.5)"><g><rect class="background" style="" x="-70.6015625" y="-3" width="141.6328125" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">killed,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> city_hit,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> draw</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(965.15234375, 171)"><g class="label" data-id="L_E1_TOP_0" transform="translate(-0.21484375, -9.5)"><g><rect class="background" style="" x="-70.6015625" y="-3" width="141.6328125" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">killed,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> city_hit,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> draw</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(987.32473, 267.95551)"><g class="label" data-id="L_E2_TOP_0" transform="translate(-0.21484375, -9.5)"><g><rect class="background" style="" x="-70.6015625" y="-3" width="141.6328125" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">killed,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> city_hit,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> draw</tspan></tspan></text></g></g></g><g class="edgeLabel" transform="translate(957.81071, 351.07211)"><g class="label" data-id="L_E3_TOP_0" transform="translate(-0.21484375, -9.5)"><g><rect class="background" style="" x="-70.6015625" y="-3" width="141.6328125" height="25"></rect><text y="-10.1" text-anchor="middle" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">killed,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> city_hit,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> draw</tspan></tspan></text></g></g></g><g class="edgeLabel"><g class="label" data-id="L_TOP_TXT_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_TOP_MIX_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_TXT_MIX_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_TIM_MIX_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_TIM_TOP_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g><g class="edgeLabel"><g class="label" data-id="L_MIX_VGA_0" transform="translate(0, 0)"><text y="-10.1" text-anchor="middle"><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em" text-anchor="middle"></tspan></text></g></g><g><rect class="background" style="stroke: none"></rect></g></g><g class="nodes"><g class="node default" id="mermaid-rr6-c-flowchart-KB1-0" data-look="classic" transform="translate(77.93359375, 177.25)"><rect class="basic label-container" style="" x="-69.75" y="-25.5" width="139.5" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">PS/2</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> port</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 1</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-K1-1" data-look="classic" transform="translate(276.5859375, 177.25)"><rect class="basic label-container" style="" x="-78.71875" y="-25.5" width="157.4375" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">ps2_keyboard</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-KB2-2" data-look="classic" transform="translate(77.93359375, 278.25)"><rect class="basic label-container" style="" x="-69.93359375" y="-25.5" width="139.8671875" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">PS/2</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> port</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 2</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-K2-3" data-look="classic" transform="translate(276.5859375, 278.25)"><rect class="basic label-container" style="" x="-78.71875" y="-25.5" width="157.4375" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">ps2_keyboard</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-OR-5" data-look="classic" transform="translate(488.984375, 227.75)"><circle class="basic label-container" style="" r="18.53125" cx="0" cy="0"></circle><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">OR</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-TOP-9" data-look="classic" transform="translate(746, 237.75)"><rect class="basic label-container" style="" x="-123.3359375" y="-43.099998474121094" width="246.671875" height="86.19999694824219"></rect><g class="label" style="" transform="translate(0, -28.099998474121094)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Top-level</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> game</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> logic</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">crosshair,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> explosion,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> score,</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="2.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">cities,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> started</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> flag</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-E0-11" data-look="classic" transform="translate(1165.25, 33.5)"><rect class="basic label-container" style="" x="-60.34765625" y="-25.5" width="120.6953125" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">enemy</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 0</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-E1-13" data-look="classic" transform="translate(1165.25, 134.5)"><rect class="basic label-container" style="" x="-60.1640625" y="-25.5" width="120.328125" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">enemy</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 1</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-E2-15" data-look="classic" transform="translate(1165.25, 235.5)"><rect class="basic label-container" style="" x="-60.34765625" y="-25.5" width="120.6953125" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">enemy</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 2</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-E3-17" data-look="classic" transform="translate(1165.25, 336.5)"><rect class="basic label-container" style="" x="-60.1640625" y="-25.5" width="120.328125" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">enemy</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> 3</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-TXT-24" data-look="classic" transform="translate(1165.25, 470.79999923706055)"><rect class="basic label-container" style="" x="-104.28125" y="-34.29999923706055" width="208.5625" height="68.5999984741211"></rect><g class="label" style="" transform="translate(0, -19.299999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">text_line</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> x4</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">title</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> /</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> game</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> over</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> text</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-MIX-26" data-look="classic" transform="translate(1417.90625, 466.3999996185303)"><rect class="basic label-container" style="" x="-98.375" y="-25.5" width="196.75" height="51"></rect><g class="label" style="" transform="translate(0, -10.5)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">Per-pixel</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> color</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> mux</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-TIM-29" data-look="classic" transform="translate(488.984375, 530.0999984741211)"><rect class="basic label-container" style="" x="-83.6796875" y="-34.29999923706055" width="167.359375" height="68.5999984741211"></rect><g class="label" style="" transform="translate(0, -19.299999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">VGA</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> timing</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">px,</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> py</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> counters</tspan></tspan></text></g></g></g><g class="node default" id="mermaid-rr6-c-flowchart-VGA-34" data-look="classic" transform="translate(1655.6328125, 466.3999996185303)"><rect class="basic label-container" style="" x="-89.3515625" y="-34.29999923706055" width="178.703125" height="68.5999984741211"></rect><g class="label" style="" transform="translate(0, -19.299999237060547)"><rect></rect><g><rect class="background" style="stroke: none"></rect><text y="-10.1" style=""><tspan class="text-outer-tspan row" x="0" y="-0.1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">VGA</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> output</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> regs</tspan></tspan><tspan class="text-outer-tspan row" x="0" y="1em" dy="1.1em"><tspan font-style="normal" class="text-inner-tspan" font-weight="normal">R</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> G</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> B</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> HS</tspan><tspan font-style="normal" class="text-inner-tspan" font-weight="normal"> VS</tspan></tspan></text></g></g></g></g></g></g><defs><filter id="mermaid-rr6-c-drop-shadow" height="130%" width="130%"><feDropShadow dx="4" dy="4" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><defs><filter id="mermaid-rr6-c-drop-shadow-small" height="150%" width="150%"><feDropShadow dx="2" dy="2" stdDeviation="0" flood-opacity="0.06" flood-color="#000000"></feDropShadow></filter></defs><linearGradient id="mermaid-rr6-c-gradient" gradientUnits="objectBoundingBox" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#D8D8D8" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(0, 0%, 80.9803921569%)" stop-opacity="1"></stop></linearGradient></svg></div><div><div></div></div></div>
+```mermaid
+flowchart LR
+    KB1[PS/2 port 1] --> K1[ps2_keyboard]
+    KB2[PS/2 port 2] --> K2[ps2_keyboard]
+    K1 --> OR((OR))
+    K2 --> OR
+    OR --> TOP[Top-level game logic<br/>crosshair, explosion, score,<br/>cities, started flag]
+    TOP --> E0[enemy 0]
+    TOP --> E1[enemy 1]
+    TOP --> E2[enemy 2]
+    TOP --> E3[enemy 3]
+    E0 & E1 & E2 & E3 -->|killed, city_hit, draw| TOP
+    TOP --> TXT[text_line x4<br/>title / game over text]
+    TOP --> MIX[Per-pixel color mux]
+    TXT --> MIX
+    TIM[VGA timing<br/>px, py counters] --> MIX
+    TIM --> TOP
+    MIX --> VGA[VGA output regs<br/>R G B HS VS]
+```
 
-<p dir="ltr" style="">The same <code dir="ltr">px, py</code> coordinates feed <em>everything</em>. This is what lets each object decide independently whether it is under the beam right now.</p>
+The same `px, py` coordinates feed *everything*. This is what lets each object decide independently whether it is under the beam right now.
 
-<h2 dir="ltr" style="">2. Modules</h2>
+## 2. Modules
 
-<div dir="ltr" style="">
-Module | Purpose
--- | --
-Missile_Command (top) | VGA timing, player crosshair/explosion, scoring, cities, game flow, pixel color mux
-ps2_keyboard | Receives PS/2 frames, checks parity, decodes make/break and extended codes into a 6-bit key vector
-enemy | One enemy missile: spawn, fall, get shot, or hit a city. Instantiated 4 times
-in_circle | Combinational test (x - cx)^2 + (y - cy)^2 <= r^2. Used for the explosion drawing and for enemy/explosion collisions
-text_line | Draws a string of big letters from a built-in 5x7 font. Used for the title and game over screens
+| Module | Purpose |
+|---|---|
+| `Missile_Command` (top) | VGA timing, player crosshair/explosion, scoring, cities, game flow, pixel color mux |
+| `ps2_keyboard` | Receives PS/2 frames, checks parity, decodes make/break and extended codes into a 6-bit key vector |
+| `enemy` | One enemy missile: spawn, fall, get shot, or hit a city. Instantiated 4 times |
+| `in_circle` | Combinational test `(x - cx)^2 + (y - cy)^2 <= r^2`. Used for the explosion drawing and for enemy/explosion collisions |
+| `text_line` | Draws a string of big letters from a built-in 5x7 font. Used for the title and game over screens |
 
-</div>
+## 3. Timing: the game tick
+All game state updates once per frame, at the start of vertical blanking:
 
-<p dir="ltr" style="">Two keyboard receivers are instantiated (one per PS/2 port on the board) and their outputs are ORed together.</p>
+```verilog
+wire tick = pix_ce && px == 0 && py == 480 && !game_over && started;
+```
 
-<h2 dir="ltr" style="">9. How the picture is drawn</h2>
+That gives a clean **60 Hz** game clock. Because the update happens while the screen is blank, nothing moves in the middle of a frame, so there is no tearing. `!game_over && started` freezes the whole game on the title and game over screens.
 
-<p dir="ltr" style="">The color of each pixel is chosen in a single combinational block. Later assignments override earlier ones, so the <strong>order is the layering</strong>:</p>
+## 4. Game flow (top-level state machine)
 
-<ol dir="ltr" style="">
-<li>Sky (dark blue, or dark red after game over)</li>
-<li>Ground</li>
-<li>Cities and windows (or rubble)</li>
-<li>Enemy missiles (red squares)</li>
-<li>Explosion circle (flickers orange/yellow)</li>
-<li>Score digits</li>
-<li>Crosshair (white)</li>
-<li>Title text and "PRESS SPACE" (while on the title screen)</li>
-<li>"GAME OVER" and "PRESS R" (when game over)</li>
-</ol>
+```mermaid
+stateDiagram-v2
+    [*] --> Title
+    Title --> Playing: Space pressed
+    Playing --> GameOver: all 3 cities destroyed
+    GameOver --> Title: R pressed
+    Playing --> Title: R pressed
+```
 
-<p dir="ltr" style="">The result is registered along with <code dir="ltr">HS</code>, <code dir="ltr">VS</code> and <code dir="ltr">BLANK_N</code> on the pixel clock to keep the outputs clean.</p>
+This is implemented with a one-bit flag `started` and the derived signal `game_over = (cities_alive == 0)` rather than an explicit state register. The reset key (R) clears `started`, the score, the cities and all enemies.
 
-<h3 dir="ltr" style="">Big text (<code dir="ltr">text_line</code>)</h3>
+## 5. Player: crosshair and explosion
 
-<p dir="ltr" style=""><code dir="ltr">text_line</code> is parameterized by the string, its length <code dir="ltr">N</code> and its scale <code dir="ltr">S</code>. For the current pixel it works out which character cell the pixel is in, which of that letter's 5 columns and 7 rows it falls on, and looks up the bit in the font. Example:</p>
+- The crosshair position (`cur_x`, `cur_y`) moves 4 pixels per tick (240 px/s) and is clamped to the play area.
+- Pressing Space sets a `fire` flag on the key's rising edge. The flag is held until the next tick so a press is never lost between frames.
+- The explosion is its own small state machine:
 
-<div role="group" aria-label="verilog code" tabindex="0" dir="ltr" style=""><div><div></div></div><div>verilog</div><div><pre><code class="language-verilog" style="white-space: pre;"><span><span><span>text_line #(.<span>N</span>(<span>9</span>), .<span>S</span>(<span>8</span>), .<span>STR</span>(<span>"GAME OVER"</span>)) t_over (
-</span><span>    .<span>px</span>(px), .<span>py</span>(py), .<span>ox</span>(<span>10'd104</span>), .<span>oy</span>(<span>10'd200</span>), .<span>on</span>(over_on));</span></span></span></code></pre></div></div>
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Grow: fire (centre = crosshair, r = 1)
+    Grow --> Shrink: r == 32
+    Shrink --> Idle: r == 0
+```
 
-<p dir="ltr" style="">To add a letter, add a <code dir="ltr">case</code> entry in the <code dir="ltr">font</code> function with seven 5-bit rows.</p>
+The radius changes by 1 each tick, so one explosion lasts about 65 ticks, a little over 1 second. **Only one explosion can exist at a time.** A Space press during an explosion is ignored.
 
-<h2 dir="ltr" style="">10. Pin assignments</h2>
+## 6. Enemy missile (`enemy` module)
 
-<p dir="ltr" style="">The board pin assignments are in the Quartus settings file (<code dir="ltr">.qsf</code>) in this repository. The top-level ports are <code dir="ltr">CLOCK_50</code>, <code dir="ltr">PS2_CLK</code>, <code dir="ltr">PS2_DAT</code>, <code dir="ltr">PS2_CLK2</code>, <code dir="ltr">PS2_DAT2</code>, <code dir="ltr">VGA_R/G/B[7:0]</code>, <code dir="ltr">VGA_CLK</code>, <code dir="ltr">VGA_HS</code>, <code dir="ltr">VGA_VS</code>, <code dir="ltr">VGA_BLANK_N</code>, <code dir="ltr">VGA_SYNC_N</code>, <code dir="ltr">LEDR[9:0]</code> and <code dir="ltr">HEX0</code> to <code dir="ltr">HEX5</code>. The top-level entity must be named <code dir="ltr">Missile_Command</code>.</p>
+```mermaid
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Falling: lfsr[5:0] == 0 (random spawn)
+    Falling --> Idle: inside explosion circle (killed = 1)
+    Falling --> Idle: y >= 440 (city_hit set if over a city)
+```
 
-<h2 dir="ltr" style="">11. Ideas for extending the project</h2>
+- **Random spawn.** Each enemy has its own 16-bit LFSR (a different seed per instance). While idle, it spawns on any tick where the low 6 bits of its LFSR are zero, a 1-in-64 chance per frame.
+- **Spawn position.** `x = 64 + lfsr[15:7]` (a value from 64 to 575) and `y = 4`.
+- **Movement.** Each tick, `y` increases by `speed` (1, 2 or 3 pixels). On alternate ticks the enemy also drifts one pixel sideways toward the middle of the screen, with a 75% chance that a given enemy drifts at all.
+- **Getting shot.** The enemy's position is tested against the explosion with `in_circle`. If it is inside the circle while the explosion is active, `killed` pulses for one clock and the top level adds to the score.
+- **Hitting the ground.** At `y >= 440` the enemy compares its `x` to the three city rectangles. If it is above a city, it outputs a one-hot `city_hit` that clears that city. If it is not above any city, it simply disappears.
 
-<ul dir="ltr" style="">
-<li>Allow several explosions at once, using an array of explosion registers.</li>
-<li>Add player missiles that fly to the crosshair, instead of an instant explosion.</li>
-<li>Draw smoke trails behind enemies.</li>
-<li>Add levels or waves, and a high-score display.</li>
-<li>Add sound with the DE2-115 audio codec.</li>
-<li>Add an NES or USB controller.</li></ul><!--EndFragment-->
-</body>
-</html>
+## 7. Cities, score and difficulty
+- Three cities are drawn at x = 100, 300 and 500 (`CITY0_X`, `CITY_SPACING`), each 44 pixels wide, built from rectangles. A destroyed city becomes a grey rubble strip.
+- `cities_alive` is a 3-bit register. Each tick it is ANDed with the inverse of the OR of all enemy `city_hit` signals.
+- Score adds the number of enemies killed that tick, saturating at 999. It is shown as three digits in the top-left corner, drawn with a 5x7 digit font scaled 4x.
+- Difficulty comes from the score: speed is 1 below a score of 10, 2 below 30, and 3 above.
+- Board outputs: `LEDR[2:0]` show which cities are alive and `LEDR[9:3]` light up on game over. The seven-segment displays are turned off.
+
+## 8. PS/2 receiver (`ps2_keyboard`)
+1. The clock and data lines are passed through synchronizer flip-flops, since they are asynchronous to the 50 MHz clock.
+2. A falling edge of the PS/2 clock shifts one data bit into an 11-bit frame register.
+3. After 11 bits, the frame is accepted only if the start bit is 0, the stop bit is 1, and the **odd parity** check passes.
+4. Special codes are handled first: `E0` sets an "extended" flag, and `F0` sets a "break" flag.
+5. For any other code, a `case` statement sets the matching bit in the `keys` vector to `!brk` (1 on press, 0 on release), then clears both flags.
+6. A timeout counter resynchronizes the receiver if the clock goes quiet for 50,000 clocks (1 ms), so a missed bit can't leave it misaligned.
+
+| `keys` bit | Function | Scan codes |
+|---|---|---|
+| 0 | Left | `E0 6B` (Left arrow), `1C` (A) |
+| 1 | Right | `E0 74` (Right arrow), `23` (D) |
+| 2 | Up | `E0 75` (Up arrow), `1D` (W) |
+| 3 | Down | `E0 72` (Down arrow), `1B` (S) |
+| 4 | Fire / Start | `29` (Space) |
+| 5 | Reset | `2D` (R) |
+
+Two keyboard receivers are instantiated (one per PS/2 port on the board) and their outputs are ORed together.
+
+## 9. How the picture is drawn
+The color of each pixel is chosen in a single combinational block. Later assignments override earlier ones, so the **order is the layering**:
+
+1. Sky (dark blue, or dark red after game over)
+2. Ground
+3. Cities and windows (or rubble)
+4. Enemy missiles (red squares)
+5. Explosion circle (flickers orange/yellow)
+6. Score digits
+7. Crosshair (white)
+8. Title text and "PRESS SPACE" (while on the title screen)
+9. "GAME OVER" and "PRESS R" (when game over)
+
+The result is registered along with `HS`, `VS` and `BLANK_N` on the pixel clock to keep the outputs clean.
+
+### Big text (`text_line`)
+`text_line` is parameterized by the string, its length `N` and its scale `S`. For the current pixel it works out which character cell the pixel is in, which of that letter's 5 columns and 7 rows it falls on, and looks up the bit in the font:
+
+```verilog
+text_line #(.N(9), .S(8), .STR("GAME OVER")) t_over (
+    .px(px), .py(py), .ox(10'd104), .oy(10'd200), .on(over_on));
+```
+
+To add a letter, add a `case` entry in the `font` function with seven 5-bit rows.
+
+## 10. Pin assignments
+The board pin assignments are in the Quartus settings file (`.qsf`) in this repository. The top-level ports are `CLOCK_50`, `PS2_CLK`, `PS2_DAT`, `PS2_CLK2`, `PS2_DAT2`, `VGA_R/G/B[7:0]`, `VGA_CLK`, `VGA_HS`, `VGA_VS`, `VGA_BLANK_N`, `VGA_SYNC_N`, `LEDR[9:0]` and `HEX0` to `HEX5`. The top-level entity must be named `Missile_Command`.
+
+## 11. Ideas for extending the project
+- Allow several explosions at once, using an array of explosion registers.
+- Add player missiles that fly to the crosshair, instead of an instant explosion.
+- Draw smoke trails behind enemies.
+- Add levels or waves, and a high-score display.
+- Add sound with the DE2-115 audio codec.
+- Add an NES or USB controller.
+
+---
