@@ -17,9 +17,7 @@
 
 </div>
 
-<p dir="ltr" style="">The pixel clock is 25.175 MHz in the standard; we use <strong>25 MHz</strong>, which the monitors we tried accepted. We get it by dividing the board's 50 MHz clock by two. Two counters, <code dir="ltr">px</code> (0 to 799) and <code dir="ltr">py</code> (0 to 524), track the beam position. The design only needs to answer one question for each <code dir="ltr">(px, py)</code>: <em>what color is this pixel?</em></p><!--EndFragment-->
-</body>
-</html>
+<p dir="ltr" style="">The pixel clock is 25.175 MHz in the standard; we use <strong>25 MHz</strong>, which the monitors we tried accepted. We get it by dividing the board's 50 MHz clock by two. Two counters, <code dir="ltr">px</code> (0 to 799) and <code dir="ltr">py</code> (0 to 524), track the beam position. The design only needs to answer one question for each <code dir="ltr">(px, py)</code>: <em>what color is this pixel?</em></p>
 
 2. The PS/2 keyboard protocol
 
@@ -41,3 +39,6 @@ A linear feedback shift register is a shift register whose new input bit is the 
 
 Further reading
 TODO: add links you actually used, for example the DE2-115 User Manual (Terasic), a VGA timing reference such as tinyvga.com, a PS/2 protocol reference such as the Computer Engineering Mini-Reference (the standard PS/2 keyboard document), and the Wikipedia article on LFSRs.
+<!--EndFragment-->
+</body>
+</html>
